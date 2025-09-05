@@ -15,6 +15,10 @@ run/main_scene="uid://dm8bpqbqn4c0q"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://Assets/Art/2D/Other/icon.svg"
 
+[dotnet]
+
+project/assembly_name="DinoJam5"
+
 [file_customization]
 
 folder_colors={

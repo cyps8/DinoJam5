@@ -1,3 +1,38 @@
-[gd_scene format=3 uid="uid://dm8bpqbqn4c0q"]
+[gd_scene load_steps=6 format=3 uid="uid://dm8bpqbqn4c0q"]
+
+[ext_resource type="PackedScene" uid="uid://dj7tfghd44ksd" path="res://Nodes/Scenes/submarine.tscn" id="1_uewl6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4yr1s"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_uewl6"]
+sky_material = SubResource("ProceduralSkyMaterial_4yr1s")
+
+[sub_resource type="Environment" id="Environment_s5jww"]
+background_mode = 2
+sky = SubResource("Sky_uewl6")
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.041039, 0.211578, 0.409205, 1)
+fog_depth_end = 4000.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4yr1s"]
+size = Vector3(50, 1, 50)
 
 [node name="Root" type="Node"]
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Level"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Level"]
+environment = SubResource("Environment_s5jww")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level"]
+mesh = SubResource("BoxMesh_4yr1s")
+
+[node name="Submarine" parent="Level" instance=ExtResource("1_uewl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)

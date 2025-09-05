@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://dj7tfghd44ksd"]
+
+[ext_resource type="PackedScene" uid="uid://dmghs7jooyxo4" path="res://Assets/Art/3D/submarine.glb" id="1_faj1a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4yr1s"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.105085, 0.194351, 0.414043, 0.560784)
+
+[sub_resource type="SphereMesh" id="SphereMesh_faj1a"]
+material = SubResource("StandardMaterial3D_4yr1s")
+radius = 10.0
+height = 20.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uewl6"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.105882, 0.196078, 0.415686, 0.501961)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xlfdw"]
+material = SubResource("StandardMaterial3D_uewl6")
+radius = 7.5
+height = 15.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5jww"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.105882, 0.196078, 0.415686, 0.25098)
+
+[sub_resource type="SphereMesh" id="SphereMesh_362yo"]
+material = SubResource("StandardMaterial3D_s5jww")
+radius = 5.0
+height = 10.0
+
+[node name="Submarine" instance=ExtResource("1_faj1a")]
+
+[node name="Window" parent="." index="1"]
+visible = false
+
+[node name="Camera3D" type="Camera3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="3"]
+mesh = SubResource("SphereMesh_faj1a")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." index="4"]
+mesh = SubResource("SphereMesh_xlfdw")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." index="5"]
+mesh = SubResource("SphereMesh_362yo")
