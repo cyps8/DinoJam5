@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="DinoJam5"
+run/main_scene="uid://dm8bpqbqn4c0q"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://Assets/Art/2D/Other/icon.svg"
+
+[file_customization]
+
+folder_colors={
+"res://Assets/": "red",
+"res://Assets/Audio/": "orange",
+"res://Assets/Audio/Music/": "orange",
+"res://Assets/Audio/SFX/": "yellow",
+"res://Nodes/": "green",
+"res://Nodes/Scenes/": "teal",
+"res://Resources/": "blue",
+"res://Scripts/": "purple",
+"res://Scripts/Shaders/": "pink"
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
